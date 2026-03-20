@@ -1,0 +1,398 @@
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Приглашение на свадьбу</title>
+    <style>
+        :root {
+        --primary: #d4a5a5;
+        --secondary: #f9f3f3;
+        --text: #4a4a4a;
+        --accent: #c9a9a6;
+        --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+        font-family: 'Georgia', serif;
+        background: var(--secondary);
+        color: var(--text);
+        line-height: 1.6;
+        }
+        .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        }
+        header {
+        text-align: center;
+        padding: 40px 20px;
+        background: var(--white);
+        border-radius: 12px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 12px;
+        color: var(--primary);
+        }
+        header p {
+        font-size: 1.1rem;
+        font-style: italic;
+        }
+
+        /* Таймер */
+        .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 24px 0;
+        flex-wrap: wrap;
+        }
+        .countdown-item {
+        background: var(--white);
+        padding: 16px 20px;
+        border-radius: 10px;
+        min-width: 80px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .countdown-item .number {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--primary);
+        }
+        .countdown-item .label {
+        font-size: 0.9rem;
+        color: #777;
+        }
+
+        /* Локация */
+        .location {
+        background: var(--white);
+        padding: 24px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .location h3 { margin-bottom: 12px; color: var(--primary); }
+        .location a {
+        display: inline-block;
+        margin-top: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+        }
+
+        /* Программа */
+        .timeline {
+        background: var(--white);
+        padding: 24px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .timeline h3 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--primary);
+        }
+        .timeline-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px dashed #eee;
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        .time { font-weight: bold; color: var(--accent); }
+
+        /* Дресс-код */
+        .dresscode {
+        background: var(--white);
+        padding: 24px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .palette {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 16px 0;
+        flex-wrap: wrap;
+        }
+        .color {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Инфо */
+        .info {
+        background: var(--white);
+        padding: 24px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        font-size: 0.95rem;
+        }
+        .info p { margin-bottom: 12px; }
+
+        /* Контакты */
+        .contact {
+        text-align: center;
+        background: var(--white);
+        padding: 24px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .contact strong { color: var(--primary); }
+
+        /* Форма */
+        .rsvp {
+        background: var(--white);
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .rsvp h3 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--primary);
+        }
+        .form-group {
+        margin-bottom: 16px;
+        }
+        .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+        }
+        .form-group input,
+        .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        }
+        .checkbox-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        }
+        .checkbox-group label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: normal;
+        }
+        button {
+        width: 100%;
+        padding: 14px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.3s;
+        }
+        button:hover { background: #c49595; }
+
+        @media (max-width: 600px) {
+        .countdown { gap: 8px; }
+        .countdown-item { min-width: 65px; padding: 12px 16px; }
+        .countdown-item .number { font-size: 1.4rem; }
+        header h1 { font-size: 1.5rem; }
+        }
+    </style>
+    </head>
+    <body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header>
+        <h1>💍 Мы решили идти по жизни вместе</h1>
+        <p>Приглашаем вас стать свидетелями начала нашей долгой и счастливой истории</p>
+        </header>
+
+        <!-- Таймер -->
+        <div class="countdown" id="countdown">
+        <div class="countdown-item"><div class="number" id="days">00</div><div class="label">дней</div></div>
+        <div class="countdown-item"><div class="number" id="hours">00</div><div class="label">часов</div></div>
+        <div class="countdown-item"><div class="number" id="minutes">00</div><div class="label">минут</div></div>
+        <div class="countdown-item"><div class="number" id="seconds">00</div><div class="label">секунд</div></div>
+        </div>
+
+        <!-- Локация -->
+        <div class="location">
+        <h3>📍 Место проведения</h3>
+        <p>Луговая ул. 17, посёлок Быково</p>
+        <a href="https://yandex.ru/maps/" target="_blank">🗺️ Открыть в Яндекс.Картах</a>
+        </div>
+
+        <!-- Программа -->
+        <div class="timeline">
+        <h3>📅 Программа вечера</h3>
+        <div class="timeline-item"><span class="time">16:00</span><span>Welcome-зона</span></div>
+        <div class="timeline-item"><span class="time">17:00</span><span>Церемония</span></div>
+        <div class="timeline-item"><span class="time">18:30</span><span>Банкет</span></div>
+        <div class="timeline-item"><span class="time">22:00</span><span>Afterparty</span></div>
+        <div class="timeline-item"><span class="time">00:00</span><span>Завершение</span></div>
+        </div>
+
+        <!-- Дресс-код -->
+        <div class="dresscode">
+        <h3>👗 Дресс-код</h3>
+        <p>Для нас главное — ваше присутствие. Но будем рады, если вы поддержите цветовую гамму:</p>
+        <div class="palette">
+            <div class="color" style="background:#d4a5a5"></div>
+            <div class="color" style="background:#c9a9a6"></div>
+            <div class="color" style="background:#e8d5d5"></div>
+            <div class="color" style="background:#f9f3f3"></div>
+            <div class="color" style="background:#b8958e"></div>
+        </div>
+        </div>
+
+        <!-- Важно -->
+        <div class="info">
+        <p>👶 Пожалуйста, оставьте малышей в надежных руках — формат не предполагает детской зоны.</p>
+        <p>🎁 Дорогие гости, не обременяйте себя выбором подарков. Будем благодарны за вклад в бюджет нашей молодой семьи ❤️</p>
+        <p>🌸 Не приносите цветы — ваши улыбки уже лучший подарок!</p>
+        </div>
+
+        <!-- Контакты -->
+        <div class="contact">
+        <p>По организационным вопросам обращайтесь к нашему координатору:</p>
+        <p><strong>Екатерина</strong><br>📞 +7 (999) 999-99-99</p>
+        </div>
+
+        <!-- Форма RSVP -->
+        <div class="rsvp">
+        <h3>✅ Подтвердите участие</h3>
+        <form id="rsvpForm">
+            <div class="form-group">
+                <label>Ваше ФИО *</label>
+                <input type="text" name="name" required placeholder="Иван Иванов" />
+            </div>
+            
+            <div class="form-group">
+                <label>Планируете ли вы присутствовать? *</label>
+                <select name="attendance" required>
+                <option value="">Выберите...</option>
+                <option value="✅ Буду с радостью!">✅ Буду с радостью!</option>
+                <option value="❌ К сожалению, нет">❌ К сожалению, нет</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Есть ли у вас пищевые аллергии?</label>
+                <input type="text" name="allergies" placeholder="Например: орехи, лактоза..." />
+            </div>
+            
+            <div class="form-group">
+                <label>Предпочтения по алкоголю:</label>
+                <div class="checkbox-group">
+                <label><input type="checkbox" name="alcohol" value="Шампанское"> Шампанское</label>
+                <label><input type="checkbox" name="alcohol" value="Красное вино"> Красное вино</label>
+                <label><input type="checkbox" name="alcohol" value="Белое вино"> Белое вино</label>
+                <label><input type="checkbox" name="alcohol" value="Виски"> Виски</label>
+                <label><input type="checkbox" name="alcohol" value="Водка"> Водка</label>
+                <label><input type="checkbox" name="alcohol" value="Не пью"> Не пью</label>
+                </div>
+            </div>
+            
+            <button type="submit" id="submitBtn">Отправить ответ 💌</button>
+            <p id="formStatus" style="text-align:center;margin-top:12px;font-size:0.9rem;"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 🔁 Таймер обратного отсчёта
+        function updateCountdown() {
+        const weddingDate = new Date();
+        weddingDate.setDate(weddingDate.getDate() + 182); // +182 дня от сегодня
+        weddingDate.setHours(17, 0, 0, 0); // 17:00
+
+        const now = new Date();
+        const diff = weddingDate - now;
+
+        if (diff <= 0) {
+            document.getElementById('countdown').innerHTML = '<p style="text-align:center;width:100%">🎉 Сегодня тот самый день! 🎉</p>';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyk3ocGpiT9iUL89CG5wl8d9coYYejAPbDPxTsoXwFibrzrG6A2gMUSvuA6CV5Fhr4tAw/exec";
+
+    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('formStatus');
+    const originalBtnText = btn.innerHTML;
+    
+    // Блокируем кнопку и показываем загрузку
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Отправка...';
+    status.textContent = '';
+    status.style.color = '#666';
+
+    // Собираем данные
+    const formData = {
+        name: this.querySelector('[name="name"]').value.trim(),
+        attendance: this.querySelector('[name="attendance"]').value,
+        allergies: this.querySelector('[name="allergies"]').value.trim(),
+        alcohol: Array.from(this.querySelectorAll('[name="alcohol"]:checked')).map(cb => cb.value)
+    };
+
+    // Отправляем в Google Sheets
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors', // Важно для Google Apps Script
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+    })
+    .then(() => {
+        // При mode: 'no-cors' ответ непрозрачный, но если нет ошибки сети — считаем успехом
+        status.textContent = '✅ Спасибо! Ваш ответ сохранён 💕';
+        status.style.color = '#2e7d32';
+        this.reset();
+    })
+    .catch(err => {
+        console.error('Ошибка:', err);
+        status.textContent = '⚠️ Что-то пошло не так. Попробуйте ещё раз или напишите нам.';
+        status.style.color = '#c62828';
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnText;
+        
+        // Скрываем сообщение через 8 секунд
+        setTimeout(() => {
+        status.textContent = '';
+        }, 8000);
+    });
+    });
+    </script>
+    </body>
+    </html>
